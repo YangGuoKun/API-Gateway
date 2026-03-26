@@ -1,0 +1,40 @@
+{
+  "server": {
+    "port": "8089",
+    "shutdown_timeout": 5000000000
+  },
+  "limiter": {
+    "rate": 200,
+    "burst": 20
+  },
+  "routes": [
+    {
+      "path": "/api/user",
+      "targets": ["http://127.0.0.1:8084", "http://127.0.0.1:8085"],
+      "method": "ALL",
+      "enabled": true
+    },
+    {
+      "path": "/api/order",
+      "target": "http://127.0.0.1:8083",
+      "method": "POST",
+      "enabled": true
+    }
+  ],
+  "cors": {
+    "allow_origins": ["*"],
+    "allow_methods": ["GET", "POST", "PUT", "DELETE"],
+    "allow_headers": ["Origin", "Content-Type", "Authorization"],
+    "max_age": 43200000000000
+  },
+  "etcd": {
+    "endpoints": ["127.0.0.1:2379"],
+    "prefix": "/api-gateway/config",
+    "timeout": 5000000000
+  },
+  "jwt": {
+    "secret_key": "your-secret-key-123456",
+    "expire_time": 86400000000000,
+    "ignore_paths": ["/health", "/metrics", "/login"]
+  }
+}

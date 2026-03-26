@@ -1,0 +1,10 @@
+filebeat.inputs:
+- type: stdin
+
+output.elasticsearch:
+  hosts: ["http://localhost:9200"]
+  index: "api-gateway-%{+yyyy.MM.dd}"
+
+setup.template.enabled: true
+setup.template.name: "api-gateway"
+setup.template.pattern: "api-gateway-*"

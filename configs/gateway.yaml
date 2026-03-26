@@ -1,0 +1,36 @@
+# 服务器配置
+server:
+  port: "8089"          # 网关监听端口
+  shutdown_timeout: 5  # 优雅关闭超时时间
+# 限流配置
+limiter:
+  rate: 10             # 每秒生成100个令牌
+  burst: 20             # 令牌桶最大容量20
+# 路由规则
+routes:
+  - path: "/api/user"
+    targets:
+    - "http://127.0.0.1:8084"  # 后端user服务地址
+    - "http://127.0.0.1:8085"  # 新增第二个user服务节点
+    method: "ALL"                    # 支持所有HTTP方法
+    enabled: true                    # 启用该路由
+  - path: "/api/order"
+    target: "http://127.0.0.1:8082"
+    method: "POST"
+    enabled: true
+# 跨域配置
+cors:
+  allow_origins: ["*"]
+  allow_methods: ["GET", "POST", "PUT", "DELETE"]
+  allow_headers: ["Origin", "Content-Type", "Authorization"]
+  max_age: 12h
+# ETCD配置
+etcd:
+  endpoints: ["http://127.0.0.1:2379"]
+  prefix: "/api-gateway/config"
+  timeout: 5s
+# JWT配置
+jwt:
+  secret_key: "your-secret-key-123456"  # 替换为实际的密钥
+  expire_time: 24h
+  ignore_paths: ["/health", "/metrics", "/login"]
