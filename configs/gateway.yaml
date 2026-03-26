@@ -14,10 +14,26 @@ routes:
     - "http://127.0.0.1:8085"  # 新增第二个user服务节点
     method: "ALL"                    # 支持所有HTTP方法
     enabled: true                    # 启用该路由
+    "gray": {
+      "enabled": true,
+      "percentage": 30,
+      "users": ["1001","1002"],
+      "header_key": "version",
+      "header_val": "gray",
+      "backend": "http://127.0.0.1:8082"
+    }
   - path: "/api/order"
-    target: "http://127.0.0.1:8082"
+    target: "http://127.0.0.1:8081"
     method: "POST"
-    enabled: true
+    enabled: true,
+    "gray": {
+      "enabled": true,
+      "percentage": 30,
+      "users": ["1001","1002"],
+      "header_key": "version",
+      "header_val": "gray",
+      "backend": "http://127.0.0.1:8082"
+    }
 # 跨域配置
 cors:
   allow_origins: ["*"]
